@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Arithmetic Operations</title>
+<style>
+body {
+background-color: lightblue;
+font-family : Arial, sans-serif;
+text-align: center;
+}
+.container {
+background-color: white;
+width: 400px;
+margin: 50px auto;
+padding: 25px;
+border-radius: 10px;
+}
+input {
+padding: 8px;
+margin: 10px;
+width: 200px;
+}
+button {
+padding: 10px;
+margin: 5px;
+background-color: blue;
+color: white;
+border: none;
+cursor: pointer;
+}
+#result {
+color: green;
+font-weight: bold;
+margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h2>Arithmetic Calculator</h2>
+<label>Enter First Number:</label><br>
+<input type="number"id="num1"placeholder="First Number">
+<br>
+<label>Enter Second Number:</label><br>
+<input type="number"id="num2"placeholder="Second Number">
+<br><br>
+<button onclick="calculate('add')">Addition</button>
+<button onclick="calculate('sub')">Subtraction</button>
+<button onclick="calculate('mul')">Multiplication</button>
+<button onclick="calculate('div')">Division</button>
+<h3 id="result">Result will be displayed here</h3>
+</div>
+<script>
+// JavaScript function for arithmetic operations
+function calculate(operation) {
+// Get input values
+let a = document.getElementById("num1").value;
+let b = document.getElementById("num2").value;
+// Validate input values
+if (a === ""|| b === "") {
+document.getElementById("result").innerHTML =
+"Please enter both numbers.";
+return;
+}
+// Convert input values into numbers
+a = Number(a);
+b = Number(b);
+// Check for invalid numbers
+if (!Number.isFinite(a) || !Number.isFinite(b)) {
+document.getElementById("result").innerHTML =
+"Please enter valid numbers.";
+return;
+}
+let answer;
+// Perform arithmetic operations
+if (operation === "add") {
+
+answer = a + b;
+}
+else if (operation === "sub") {
+answer = a - b;
+}
+else if (operation === "mul") {
+answer = a * b;
+}
+else if (operation === "div") {
+if (b === 0) {
+document.getElementById("result").innerHTML =
+"Division by zero is not allowed.";
+return;
+}
+answer = a / b;
+}
+// Display the result
+document.getElementById("result").innerHTML =
+"Result = "+ answer;
+}
+</script>
+</body>
+</html>
